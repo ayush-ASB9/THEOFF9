@@ -1,60 +1,386 @@
-import { RoleForm } from '../role-form';
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
+
+interface FoundersOfficeFormData {
+  role: string;
+  name: string;
+  age: string;
+  gradeOrYear: string;
+  email: string;
+  whatsapp: string;
+  linkedin: string;
+  xHandle: string;
+  whyFounder: string;
+  figuredOut: string;
+  commitment: string;
+  website: string;
+}
+
+interface FormErrors {
+  name?: string;
+  age?: string;
+  gradeOrYear?: string;
+  email?: string;
+  whatsapp?: string;
+  linkedin?: string;
+  whyFounder?: string;
+  figuredOut?: string;
+  commitment?: string;
+}
+
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function FoundersOfficePage() {
+  const [formData, setFormData] = useState<FoundersOfficeFormData>({
+    role: "Founder's Office Intern",
+    name: '',
+    age: '',
+    gradeOrYear: '',
+    email: '',
+    whatsapp: '',
+    linkedin: '',
+    xHandle: '',
+    whyFounder: '',
+    figuredOut: '',
+    commitment: '',
+    website: '',
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors(prev => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+    if (!formData.name.trim()) newErrors.name = 'required';
+    if (!formData.age.trim()) newErrors.age = 'required';
+    else if (isNaN(Number(formData.age)) || Number(formData.age) < 1) newErrors.age = 'enter a valid age';
+    if (!formData.gradeOrYear.trim()) newErrors.gradeOrYear = 'required';
+    if (!formData.email.trim()) newErrors.email = 'required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'enter a valid email';
+    if (!formData.whatsapp.trim()) newErrors.whatsapp = 'required';
+    if (!formData.linkedin.trim()) newErrors.linkedin = 'required';
+    else if (!/^https?:\/\//.test(formData.linkedin)) newErrors.linkedin = 'enter a valid url';
+    if (!formData.whyFounder.trim()) newErrors.whyFounder = 'required';
+    if (!formData.figuredOut.trim()) newErrors.figuredOut = 'required';
+    if (!formData.commitment.trim()) newErrors.commitment = 'required';
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    setIsSubmitting(true);
+    setSubmitStatus('submitting');
+    try {
+      const response = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (data.ok) {
+        setSubmitStatus('success');
+        setFormData({
+          role: "Founder's Office Intern",
+          name: '',
+          age: '',
+          gradeOrYear: '',
+          email: '',
+          whatsapp: '',
+          linkedin: '',
+          xHandle: '',
+          whyFounder: '',
+          figuredOut: '',
+          commitment: '',
+          website: '',
+        });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <main className="apply-page">
       <header className="apply-page-header">
-        <span className="apply-tag">[ ROLE 01 · 3-MONTH INTERNSHIP · 1 SPOT · GLOBAL REMOTE ]</span>
+        <Link href="/apply" className="apply-back-link" aria-label="Back to all roles">
+          ← ALL ROLES
+        </Link>
+        <span className="apply-tag">[ 01 · 3-MONTH INTERNSHIP · 1 SEAT · GLOBAL REMOTE ]</span>
         <h1 className="apply-page-title">Founder's Office Intern</h1>
-        <p className="apply-page-hook">
-          We've built 2 products in stealth. Looking for 1 hungry student anywhere on Earth who
-          wants to start their own company someday. Basically a 3-month mini-founder seat.
-        </p>
 
-        <section className="apply-page-section" aria-labelledby="the-deal">
-          <h2 id="the-deal" className="apply-page-section-title">THE DEAL</h2>
+        <section className="apply-page-section" aria-labelledby="the-reality">
+          <h2 id="the-reality" className="apply-page-section-title">THE REALITY</h2>
           <p className="apply-page-section-body">
-            Most student internships give you boring tasks nobody else wants. Here, you sit right
-            next to me and help take two real products from stealth to their first users. You'll
-            jump between hiring people, managing a small team, content, GTM, and fixing whatever
-            breaks during launch.
+            most internships waste your time making decks nobody reads. this is the opposite. we've already built two products in stealth, and for the next 3 months you'll sit right beside me doing everything it takes to get them live—hiring a small team, managing people, running content, talking to early users, and fixing whatever breaks along the way.
           </p>
         </section>
 
-        <section className="apply-page-section" aria-labelledby="what-youll-do">
-          <h2 id="what-youll-do" className="apply-page-section-title">WHAT YOU'LL ACTUALLY DO</h2>
-          <ul className="apply-page-bullets">
-            <li>Hire and manage a small team of student fellows</li>
-            <li>Run daily content, outreach, and early user onboarding</li>
-            <li>Talk to real users, find out what sucks, and help fix it fast</li>
-            <li>Keep launch ops moving without waiting to be told what to do</li>
-          </ul>
+        <section className="apply-page-section" aria-labelledby="who-fits">
+          <h2 id="who-fits" className="apply-page-section-title">WHO FITS</h2>
+          <p className="apply-page-section-body">
+            you're in school or college somewhere on earth. you have zero startup experience on paper, and that's completely fine. you're just the person who figures things out in 10 minutes on your own instead of waiting for a tutorial, and you genuinely want to build your own company someday.
+          </p>
         </section>
 
-        <section className="apply-page-section" aria-labelledby="who-this-is-for">
-          <h2 id="who-this-is-for" className="apply-page-section-title">WHO THIS IS FOR</h2>
-          <ul className="apply-page-bullets">
-            <li>High school or college student anywhere in the world</li>
-            <li>Zero prior experience needed (seriously—we care about speed, not a resume)</li>
-            <li>You're the person who figures things out on Google/YouTube in 10 minutes instead of asking for instructions</li>
-            <li>You want to be a founder someday and want to see how 0-to-1 actually works</li>
-          </ul>
+        <section className="apply-page-section" aria-labelledby="what-you-walk-away-with">
+          <h2 id="what-you-walk-away-with" className="apply-page-section-title">WHAT YOU WALK AWAY WITH</h2>
+          <div className="apply-grid">
+            <div className="apply-grid-item">
+              <span className="apply-grid-number">01</span>
+              <span className="apply-grid-label">skill</span>
+              <p className="apply-grid-text">you'll learn how to chain existing AI tools and build simple automations to do the work of five people.</p>
+            </div>
+            <div className="apply-grid-item">
+              <span className="apply-grid-number">02</span>
+              <span className="apply-grid-label">proof</span>
+              <p className="apply-grid-text">official THEOFF9 internship certificate + a personal recommendation from me if you actually deliver.</p>
+            </div>
+            <div className="apply-grid-item">
+              <span className="apply-grid-number">03</span>
+              <span className="apply-grid-label">upside</span>
+              <p className="apply-grid-text">prove yourself in these 3 months and this turns into a permanent core seat.</p>
+            </div>
+          </div>
         </section>
 
-        <section className="apply-page-section" aria-labelledby="what-you-get">
-          <h2 id="what-you-get" className="apply-page-section-title">WHAT YOU GET</h2>
-          <ul className="apply-page-bullets">
-            <li>Learn how to use existing AI tools and build simple automations to do the work of 5 people</li>
-            <li>Official THEOFF9 Internship Certificate + a personal recommendation from me if you crush it</li>
-            <li>A permanent core role after 3 months if you prove yourself</li>
-          </ul>
-        </section>
+        <form onSubmit={handleSubmit} className="apply-form" noValidate>
+          <input
+            type="text"
+            name="website"
+            className="honeypot"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
-        <RoleForm
-          role="founders-office"
-          roleTitle="Founder's Office Intern"
-          roleDescription=""
-        />
+          <div className="form-grid">
+            <div className="form-field">
+              <label htmlFor="name" className="form-label">01 / FULL NAME</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                className="form-input"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.name && <span id="name-error" className="form-error">{errors.name}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="age" className="form-label">02 / AGE</label>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                className="form-input"
+                value={formData.age}
+                onChange={handleChange}
+                required
+                min={1}
+                aria-invalid={!!errors.age}
+                aria-describedby={errors.age ? 'age-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.age && <span id="age-error" className="form-error">{errors.age}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="gradeOrYear" className="form-label">03 / CURRENT CLASS OR COLLEGE YEAR</label>
+              <input
+                id="gradeOrYear"
+                name="gradeOrYear"
+                type="text"
+                className="form-input"
+                value={formData.gradeOrYear}
+                onChange={handleChange}
+                required
+                placeholder="e.g., 12th Grade, B.Tech 2nd Year"
+                aria-invalid={!!errors.gradeOrYear}
+                aria-describedby={errors.gradeOrYear ? 'gradeOrYear-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.gradeOrYear && <span id="gradeOrYear-error" className="form-error">{errors.gradeOrYear}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="email" className="form-label">04 / EMAIL ADDRESS</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                className="form-input"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                placeholder="you@example.com"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.email && <span id="email-error" className="form-error">{errors.email}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="whatsapp" className="form-label">05 / WHATSAPP NUMBER</label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                className="form-input"
+                value={formData.whatsapp}
+                onChange={handleChange}
+                required
+                placeholder="+1 555 019 2834 (with country code)"
+                aria-invalid={!!errors.whatsapp}
+                aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.whatsapp && <span id="whatsapp-error" className="form-error">{errors.whatsapp}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="linkedin" className="form-label">06 / LINKEDIN PROFILE URL</label>
+              <input
+                id="linkedin"
+                name="linkedin"
+                type="url"
+                className="form-input"
+                value={formData.linkedin}
+                onChange={handleChange}
+                required
+                placeholder="https://linkedin.com/in/yourprofile"
+                aria-invalid={!!errors.linkedin}
+                aria-describedby={errors.linkedin ? 'linkedin-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.linkedin && <span id="linkedin-error" className="form-error">{errors.linkedin}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="xHandle" className="form-label">07 / X (TWITTER) HANDLE (OPTIONAL)</label>
+              <input
+                id="xHandle"
+                name="xHandle"
+                type="text"
+                className="form-input"
+                value={formData.xHandle}
+                onChange={handleChange}
+                placeholder="@yourhandle"
+                aria-describedby="xHandle-hint"
+                disabled={isSubmitting}
+              />
+              <span id="xHandle-hint" className="form-hint">optional — leave blank if you don't have one</span>
+            </div>
+
+            <div className="form-field full-width">
+              <label htmlFor="whyFounder" className="form-label">08 / WHY DO YOU WANT TO BECOME A FOUNDER SOMEDAY?</label>
+              <textarea
+                id="whyFounder"
+                name="whyFounder"
+                className="form-textarea"
+                value={formData.whyFounder}
+                onChange={handleChange}
+                rows={4}
+                required
+                placeholder="what draws you to building your own company? what do you want to create?"
+                aria-invalid={!!errors.whyFounder}
+                aria-describedby={errors.whyFounder ? 'whyFounder-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.whyFounder && <span id="whyFounder-error" className="form-error">{errors.whyFounder}</span>}
+            </div>
+
+            <div className="form-field full-width">
+              <label htmlFor="figuredOut" className="form-label">09 / TELL US ONE TIME YOU FIGURED SOMETHING OUT FAST WITHOUT ANYONE TELLING YOU HOW.</label>
+              <textarea
+                id="figuredOut"
+                name="figuredOut"
+                className="form-textarea"
+                value={formData.figuredOut}
+                onChange={handleChange}
+                rows={4}
+                required
+                placeholder="a problem you solved, a skill you picked up quickly, a project you shipped on your own"
+                aria-invalid={!!errors.figuredOut}
+                aria-describedby={errors.figuredOut ? 'figuredOut-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.figuredOut && <span id="figuredOut-error" className="form-error">{errors.figuredOut}</span>}
+            </div>
+
+            <div className="form-field full-width">
+              <label className="form-label">10 / CAN YOU COMMIT 1–2 HOURS DAILY FOR THE NEXT 3 MONTHS?</label>
+              <div className="commitment-toggle" role="radiogroup" aria-labelledby="commitment-label">
+                <label className="commitment-option">
+                  <input
+                    type="radio"
+                    name="commitment"
+                    value="yes"
+                    checked={formData.commitment === 'yes'}
+                    onChange={handleChange}
+                    required
+                    disabled={isSubmitting}
+                  />
+                  <span className="commitment-option-text">[ YES, 100% ]</span>
+                </label>
+                <label className="commitment-option">
+                  <input
+                    type="radio"
+                    name="commitment"
+                    value="no"
+                    checked={formData.commitment === 'no'}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                  />
+                  <span className="commitment-option-text">[ NO ]</span>
+                </label>
+              </div>
+              {errors.commitment && <span id="commitment-error" className="form-error">{errors.commitment}</span>}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="form-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'submitting…' : 'submit application'}
+          </button>
+
+          {submitStatus === 'success' && (
+            <div className="form-success" role="status">
+              <span className="status-badge">[ STATUS · RECEIVED ]</span>
+              <h2>Got it.</h2>
+              <p>We read every single application ourselves. If it looks like a fit, we'll reach out.</p>
+            </div>
+          )}
+          {submitStatus === 'error' && (
+            <p className="form-error" role="alert">
+              something went wrong. please try again.
+            </p>
+          )}
+        </form>
       </header>
     </main>
   );

@@ -1,59 +1,386 @@
-import { RoleForm } from '../role-form';
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
+
+interface GTMFellowshipFormData {
+  role: string;
+  name: string;
+  age: string;
+  gradeOrYear: string;
+  email: string;
+  whatsapp: string;
+  linkedin: string;
+  xHandle: string;
+  whyFounder: string;
+  figuredOut: string;
+  commitment: string;
+  website: string;
+}
+
+interface FormErrors {
+  name?: string;
+  age?: string;
+  gradeOrYear?: string;
+  email?: string;
+  whatsapp?: string;
+  linkedin?: string;
+  whyFounder?: string;
+  figuredOut?: string;
+  commitment?: string;
+}
+
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function GTMFellowshipPage() {
+  const [formData, setFormData] = useState<GTMFellowshipFormData>({
+    role: 'GTM Fellow',
+    name: '',
+    age: '',
+    gradeOrYear: '',
+    email: '',
+    whatsapp: '',
+    linkedin: '',
+    xHandle: '',
+    whyFounder: '',
+    figuredOut: '',
+    commitment: '',
+    website: '',
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors(prev => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+    if (!formData.name.trim()) newErrors.name = 'required';
+    if (!formData.age.trim()) newErrors.age = 'required';
+    else if (isNaN(Number(formData.age)) || Number(formData.age) < 1) newErrors.age = 'enter a valid age';
+    if (!formData.gradeOrYear.trim()) newErrors.gradeOrYear = 'required';
+    if (!formData.email.trim()) newErrors.email = 'required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'enter a valid email';
+    if (!formData.whatsapp.trim()) newErrors.whatsapp = 'required';
+    if (!formData.linkedin.trim()) newErrors.linkedin = 'required';
+    else if (!/^https?:\/\//.test(formData.linkedin)) newErrors.linkedin = 'enter a valid url';
+    if (!formData.whyFounder.trim()) newErrors.whyFounder = 'required';
+    if (!formData.figuredOut.trim()) newErrors.figuredOut = 'required';
+    if (!formData.commitment.trim()) newErrors.commitment = 'required';
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    setIsSubmitting(true);
+    setSubmitStatus('submitting');
+    try {
+      const response = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (data.ok) {
+        setSubmitStatus('success');
+        setFormData({
+          role: 'GTM Fellow',
+          name: '',
+          age: '',
+          gradeOrYear: '',
+          email: '',
+          whatsapp: '',
+          linkedin: '',
+          xHandle: '',
+          whyFounder: '',
+          figuredOut: '',
+          commitment: '',
+          website: '',
+        });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <main className="apply-page">
       <header className="apply-page-header">
-        <span className="apply-tag">[ ROLE 02 · 4-WEEK COHORT · 6 SPOTS · GLOBAL REMOTE ]</span>
+        <Link href="/apply" className="apply-back-link" aria-label="Back to all roles">
+          ← ALL ROLES
+        </Link>
+        <span className="apply-tag">[ 02 · 4-WEEK COHORT · 6 SEATS · GLOBAL REMOTE ]</span>
         <h1 className="apply-page-title">THEOFF9 GTM Fellowship</h1>
-        <p className="apply-page-hook">
-          6 spots. 4 weeks. Open to students anywhere on Earth. Help launch our first stealth
-          product and learn how distribution actually works.
-        </p>
 
-        <section className="apply-page-section" aria-labelledby="the-deal">
-          <h2 id="the-deal" className="apply-page-section-title">THE DEAL</h2>
+        <section className="apply-page-section" aria-labelledby="the-reality">
+          <h2 id="the-reality" className="apply-page-section-title">THE REALITY</h2>
           <p className="apply-page-section-body">
-            Good products fail all the time because nobody knows they exist. We're picking 6
-            high-energy students to form our first growth cohort and get our upcoming product
-            into the hands of real users.
+            great products die in silence all the time because nobody knows they exist. we're picking 6 high-energy students from anywhere on earth for a 4-week sprint to take our first stealth product from zero to real active users—no paid ads, no corporate playbooks, just pure internet distribution.
           </p>
         </section>
 
-        <section className="apply-page-section" aria-labelledby="what-youll-do">
-          <h2 id="what-youll-do" className="apply-page-section-title">WHAT YOU'LL ACTUALLY DO</h2>
-          <ul className="apply-page-bullets">
-            <li>Post sharp, honest content on X, LinkedIn, and student communities</li>
-            <li>Bring in early beta users and help them get started</li>
-            <li>Tell us what users actually say—good or bad</li>
-            <li>Test creative ways to grow without spending a dollar on ads</li>
-          </ul>
+        <section className="apply-page-section" aria-labelledby="who-fits">
+          <h2 id="who-fits" className="apply-page-section-title">WHO FITS</h2>
+          <p className="apply-page-section-body">
+            you're in high school or university anywhere in the world. zero marketing background needed. you understand how people actually talk on X, LinkedIn, and group chats, you aren't scared to put your name on your work, and you can lock in for 1 focused hour every single day for 4 weeks.
+          </p>
         </section>
 
-        <section className="apply-page-section" aria-labelledby="who-this-is-for">
-          <h2 id="who-this-is-for" className="apply-page-section-title">WHO THIS IS FOR</h2>
-          <ul className="apply-page-bullets">
-            <li>School or college student anywhere in the world—zero marketing experience required</li>
-            <li>You know how people talk online and aren't afraid to put yourself out there</li>
-            <li>You can show up for 1 focused hour every day for 4 weeks</li>
-          </ul>
+        <section className="apply-page-section" aria-labelledby="what-you-walk-away-with">
+          <h2 id="what-you-walk-away-with" className="apply-page-section-title">WHAT YOU WALK AWAY WITH</h2>
+          <div className="apply-grid">
+            <div className="apply-grid-item">
+              <span className="apply-grid-number">01</span>
+              <span className="apply-grid-label">proof</span>
+              <p className="apply-grid-text">official THEOFF9 GTM Fellowship certificate + a LinkedIn recommendation backed by real numbers.</p>
+            </div>
+            <div className="apply-grid-item">
+              <span className="apply-grid-number">02</span>
+              <span className="apply-grid-label">rewards</span>
+              <p className="apply-grid-text">performance payouts on real user conversions you bring in.</p>
+            </div>
+            <div className="apply-grid-item">
+              <span className="apply-grid-number">03</span>
+              <span className="apply-grid-label">permanent seat</span>
+              <p className="apply-grid-text">the top 2 fellows out of 6 get offered permanent core roles at the end of week 4.</p>
+            </div>
+          </div>
         </section>
 
-        <section className="apply-page-section" aria-labelledby="what-you-get">
-          <h2 id="what-you-get" className="apply-page-section-title">WHAT YOU GET</h2>
-          <ul className="apply-page-bullets">
-            <li>Hands-on experience growing a real product from zero</li>
-            <li>Official THEOFF9 GTM Fellowship Certificate + LinkedIn recommendation</li>
-            <li>Performance rewards on real results you bring in</li>
-            <li>Top 2 fellows get offered permanent core roles after the 4 weeks</li>
-          </ul>
-        </section>
+        <form onSubmit={handleSubmit} className="apply-form" noValidate>
+          <input
+            type="text"
+            name="website"
+            className="honeypot"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
-        <RoleForm
-          role="gtm-fellowship"
-          roleTitle="GTM Fellowship"
-          roleDescription=""
-        />
+          <div className="form-grid">
+            <div className="form-field">
+              <label htmlFor="name" className="form-label">01 / FULL NAME</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                className="form-input"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.name && <span id="name-error" className="form-error">{errors.name}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="age" className="form-label">02 / AGE</label>
+              <input
+                id="age"
+                name="age"
+                type="number"
+                className="form-input"
+                value={formData.age}
+                onChange={handleChange}
+                required
+                min={1}
+                aria-invalid={!!errors.age}
+                aria-describedby={errors.age ? 'age-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.age && <span id="age-error" className="form-error">{errors.age}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="gradeOrYear" className="form-label">03 / CURRENT CLASS OR COLLEGE YEAR</label>
+              <input
+                id="gradeOrYear"
+                name="gradeOrYear"
+                type="text"
+                className="form-input"
+                value={formData.gradeOrYear}
+                onChange={handleChange}
+                required
+                placeholder="e.g., 12th Grade, B.Tech 2nd Year"
+                aria-invalid={!!errors.gradeOrYear}
+                aria-describedby={errors.gradeOrYear ? 'gradeOrYear-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.gradeOrYear && <span id="gradeOrYear-error" className="form-error">{errors.gradeOrYear}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="email" className="form-label">04 / EMAIL ADDRESS</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                className="form-input"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                placeholder="you@example.com"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.email && <span id="email-error" className="form-error">{errors.email}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="whatsapp" className="form-label">05 / WHATSAPP NUMBER</label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                className="form-input"
+                value={formData.whatsapp}
+                onChange={handleChange}
+                required
+                placeholder="+1 555 019 2834 (with country code)"
+                aria-invalid={!!errors.whatsapp}
+                aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.whatsapp && <span id="whatsapp-error" className="form-error">{errors.whatsapp}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="linkedin" className="form-label">06 / LINKEDIN PROFILE URL</label>
+              <input
+                id="linkedin"
+                name="linkedin"
+                type="url"
+                className="form-input"
+                value={formData.linkedin}
+                onChange={handleChange}
+                required
+                placeholder="https://linkedin.com/in/yourprofile"
+                aria-invalid={!!errors.linkedin}
+                aria-describedby={errors.linkedin ? 'linkedin-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.linkedin && <span id="linkedin-error" className="form-error">{errors.linkedin}</span>}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="xHandle" className="form-label">07 / X (TWITTER) HANDLE (OPTIONAL)</label>
+              <input
+                id="xHandle"
+                name="xHandle"
+                type="text"
+                className="form-input"
+                value={formData.xHandle}
+                onChange={handleChange}
+                placeholder="@yourhandle"
+                aria-describedby="xHandle-hint"
+                disabled={isSubmitting}
+              />
+              <span id="xHandle-hint" className="form-hint">optional — leave blank if you don't have one</span>
+            </div>
+
+            <div className="form-field full-width">
+              <label htmlFor="whyFounder" className="form-label">08 / WHY DO YOU WANT TO JOIN THIS COHORT?</label>
+              <textarea
+                id="whyFounder"
+                name="whyFounder"
+                className="form-textarea"
+                value={formData.whyFounder}
+                onChange={handleChange}
+                rows={4}
+                required
+                placeholder="why this fellowship? what do you want to learn?"
+                aria-invalid={!!errors.whyFounder}
+                aria-describedby={errors.whyFounder ? 'whyFounder-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.whyFounder && <span id="whyFounder-error" className="form-error">{errors.whyFounder}</span>}
+            </div>
+
+            <div className="form-field full-width">
+              <label htmlFor="figuredOut" className="form-label">09 / HOW WOULD YOU GET 10 REAL PEOPLE TO TRY A NEW PRODUCT THIS WEEK?</label>
+              <textarea
+                id="figuredOut"
+                name="figuredOut"
+                className="form-textarea"
+                value={formData.figuredOut}
+                onChange={handleChange}
+                rows={4}
+                required
+                placeholder="your distribution plan — be specific, no fluff"
+                aria-invalid={!!errors.figuredOut}
+                aria-describedby={errors.figuredOut ? 'figuredOut-error' : undefined}
+                disabled={isSubmitting}
+              />
+              {errors.figuredOut && <span id="figuredOut-error" className="form-error">{errors.figuredOut}</span>}
+            </div>
+
+            <div className="form-field full-width">
+              <label className="form-label">10 / CAN YOU COMMIT 1 HOUR DAILY FOR THE NEXT 4 WEEKS?</label>
+              <div className="commitment-toggle" role="radiogroup" aria-labelledby="commitment-label">
+                <label className="commitment-option">
+                  <input
+                    type="radio"
+                    name="commitment"
+                    value="yes"
+                    checked={formData.commitment === 'yes'}
+                    onChange={handleChange}
+                    required
+                    disabled={isSubmitting}
+                  />
+                  <span className="commitment-option-text">[ YES, 100% ]</span>
+                </label>
+                <label className="commitment-option">
+                  <input
+                    type="radio"
+                    name="commitment"
+                    value="no"
+                    checked={formData.commitment === 'no'}
+                    onChange={handleChange}
+                    disabled={isSubmitting}
+                  />
+                  <span className="commitment-option-text">[ NO ]</span>
+                </label>
+              </div>
+              {errors.commitment && <span id="commitment-error" className="form-error">{errors.commitment}</span>}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="form-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'submitting…' : 'submit application'}
+          </button>
+
+          {submitStatus === 'success' && (
+            <div className="form-success" role="status">
+              <span className="status-badge">[ STATUS · RECEIVED ]</span>
+              <h2>Got it.</h2>
+              <p>We read every single application ourselves. If it looks like a fit, we'll reach out.</p>
+            </div>
+          )}
+          {submitStatus === 'error' && (
+            <p className="form-error" role="alert">
+              something went wrong. please try again.
+            </p>
+          )}
+        </form>
       </header>
     </main>
   );

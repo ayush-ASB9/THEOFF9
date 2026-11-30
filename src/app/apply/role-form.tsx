@@ -1,6 +1,19 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ChangeEvent } from 'react';
+import Link from 'next/link';
+
+export interface FormFieldConfig {
+  name: keyof ApplyFormData;
+  label: string;
+  type: 'text' | 'email' | 'number' | 'tel' | 'url' | 'textarea' | 'toggle';
+  required: boolean;
+  placeholder?: string;
+  min?: number;
+  max?: number;
+  options?: { value: string; label: string }[];
+  fullWidth?: boolean;
+}
 
 export interface ApplyFormData {
   role: string;
@@ -24,6 +37,7 @@ export interface FormErrors {
   gradeOrYear?: string;
   whatsapp?: string;
   linkedin?: string;
+  xHandle?: string;
   whyFounder?: string;
   figuredOut?: string;
   commitment?: string;
@@ -33,15 +47,10 @@ interface RoleFormProps {
   role: string;
   roleTitle: string;
   roleDescription: string;
+  fields: FormFieldConfig[];
 }
 
-const commitmentOptions = [
-  { value: 'full-time', label: 'Full-time (40+ hrs/week)' },
-  { value: 'part-time', label: 'Part-time (20-30 hrs/week)' },
-  { value: 'internship', label: 'Internship (3-6 months)' },
-];
-
-export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
+export function RoleForm({ role, roleTitle, roleDescription, fields }: RoleFormProps) {
   const [formData, setFormData] = useState<ApplyFormData>({
     role,
     name: '',
@@ -62,20 +71,25 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Required';
-    if (!formData.email.trim()) newErrors.email = 'Required';
-    if (!formData.age.trim()) newErrors.age = 'Required';
-    if (!formData.gradeOrYear.trim()) newErrors.gradeOrYear = 'Required';
-    if (!formData.whatsapp.trim()) newErrors.whatsapp = 'Required';
-    if (!formData.linkedin.trim()) newErrors.linkedin = 'Required';
-    if (!formData.whyFounder.trim()) newErrors.whyFounder = 'Required';
-    if (!formData.figuredOut.trim()) newErrors.figuredOut = 'Required';
-    if (!formData.commitment.trim()) newErrors.commitment = 'Required';
+    fields.forEach((field) => {
+      if (field.required && !formData[field.name]?.toString().trim()) {
+        newErrors[field.name as keyof FormErrors] = 'Required';
+      }
+      if (field.name === 'email' && formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+        newErrors.email = 'Invalid email';
+      }
+      if (field.name === 'age' && formData.age) {
+        const age = parseInt(formData.age, 10);
+        if (isNaN(age) || (field.min !== undefined && age < field.min) || (field.max !== undefined && age > field.max)) {
+          newErrors.age = field.min !== undefined ? `Must be ${field.min}+` : 'Invalid age';
+        }
+      }
+    });
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name as keyof FormErrors]) {
@@ -124,11 +138,11 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
   return (
     <main className="apply-form-page">
       <header className="apply-form-header">
-        <Link href="/apply" className="apply-back-link" aria-label="Back to careers">
-          ← back
+        <Link href="/apply" className="apply-back-link" aria-label="Back to all roles">
+          ← ALL ROLES
         </Link>
-        <h1 className="apply-form-title">{roleTitle}</h1>
-        <p className="apply-form-description">{roleDescription}</p>
+        <div className="apply-form-tag">[ {roleTitle} ]</div>
+        <h1 className="apply-form-title">{roleDescription}</h1>
       </header>
 
       <form onSubmit={handleSubmit} className="apply-form" noValidate>
@@ -144,177 +158,85 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
         />
 
         <div className="form-grid">
-          <div className="form-field">
-            <label htmlFor="name" className="form-label">name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              className="form-input"
-              value={formData.name}
-              onChange={handleChange}
-              aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'name-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.name && <span id="name-error" className="form-error">{errors.name}</span>}
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="email" className="form-label">email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              className="form-input"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? 'email-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.email && <span id="email-error" className="form-error">{errors.email}</span>}
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="age" className="form-label">age</label>
-            <input
-              type="number"
-              id="age"
-              name="age"
-              className="form-input"
-              value={formData.age}
-              onChange={handleChange}
-              aria-invalid={!!errors.age}
-              aria-describedby={errors.age ? 'age-error' : undefined}
-              disabled={isSubmitting}
-              min="16"
-              max="60"
-            />
-            {errors.age && <span id="age-error" className="form-error">{errors.age}</span>}
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="gradeOrYear" className="form-label">class / year</label>
-            <input
-              type="text"
-              id="gradeOrYear"
-              name="gradeOrYear"
-              className="form-input"
-              value={formData.gradeOrYear}
-              onChange={handleChange}
-              placeholder="e.g., 3rd year B.Tech, 2025 grad"
-              aria-invalid={!!errors.gradeOrYear}
-              aria-describedby={errors.gradeOrYear ? 'gradeOrYear-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.gradeOrYear && <span id="gradeOrYear-error" className="form-error">{errors.gradeOrYear}</span>}
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="whatsapp" className="form-label">whatsapp</label>
-            <input
-              type="tel"
-              id="whatsapp"
-              name="whatsapp"
-              className="form-input"
-              value={formData.whatsapp}
-              onChange={handleChange}
-              placeholder="+91 XXXXX XXXXX"
-              aria-invalid={!!errors.whatsapp}
-              aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.whatsapp && <span id="whatsapp-error" className="form-error">{errors.whatsapp}</span>}
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="linkedin" className="form-label">linkedin</label>
-            <input
-              type="url"
-              id="linkedin"
-              name="linkedin"
-              className="form-input"
-              value={formData.linkedin}
-              onChange={handleChange}
-              placeholder="linkedin.com/in/yourname"
-              aria-invalid={!!errors.linkedin}
-              aria-describedby={errors.linkedin ? 'linkedin-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.linkedin && <span id="linkedin-error" className="form-error">{errors.linkedin}</span>}
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="xHandle" className="form-label">x / github handle</label>
-            <input
-              type="text"
-              id="xHandle"
-              name="xHandle"
-              className="form-input"
-              value={formData.xHandle}
-              onChange={handleChange}
-              placeholder="@handle or github.com/username"
-              disabled={isSubmitting}
-            />
-          </div>
-
-          <div className="form-field full-width">
-            <label htmlFor="commitment" className="form-label">commitment</label>
-            <select
-              id="commitment"
-              name="commitment"
-              className="form-select"
-              value={formData.commitment}
-              onChange={handleChange}
-              aria-invalid={!!errors.commitment}
-              aria-describedby={errors.commitment ? 'commitment-error' : undefined}
-              disabled={isSubmitting}
+          {fields.map((field) => (
+            <div
+              key={field.name}
+              className={`form-field ${field.fullWidth ? 'full-width' : ''}`}
             >
-              <option value="">select</option>
-              {commitmentOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            {errors.commitment && <span id="commitment-error" className="form-error">{errors.commitment}</span>}
-          </div>
-
-          <div className="form-field full-width">
-            <label htmlFor="whyFounder" className="form-label">why founder's office / why this role</label>
-            <textarea
-              id="whyFounder"
-              name="whyFounder"
-              className="form-textarea"
-              value={formData.whyFounder}
-              onChange={handleChange}
-              rows={4}
-              placeholder="what draws you to this role? what do you want to build?"
-              aria-invalid={!!errors.whyFounder}
-              aria-describedby={errors.whyFounder ? 'whyFounder-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.whyFounder && <span id="whyFounder-error" className="form-error">{errors.whyFounder}</span>}
-          </div>
-
-          <div className="form-field full-width">
-            <label htmlFor="figuredOut" className="form-label">something you figured out fast</label>
-            <textarea
-              id="figuredOut"
-              name="figuredOut"
-              className="form-textarea"
-              value={formData.figuredOut}
-              onChange={handleChange}
-              rows={4}
-              placeholder="a problem you solved, a skill you picked up quickly, a project you shipped"
-              aria-invalid={!!errors.figuredOut}
-              aria-describedby={errors.figuredOut ? 'figuredOut-error' : undefined}
-              disabled={isSubmitting}
-            />
-            {errors.figuredOut && <span id="figuredOut-error" className="form-error">{errors.figuredOut}</span>}
-          </div>
+              <label htmlFor={field.name} className="form-label">
+                {field.label}
+                {field.required && <span className="required-mark"> *</span>}
+              </label>
+              {field.type === 'textarea' ? (
+                <textarea
+                  id={field.name}
+                  name={field.name}
+                  className="form-textarea"
+                  value={formData[field.name] as string}
+                  onChange={handleChange}
+                  placeholder={field.placeholder}
+                  rows={4}
+                  aria-invalid={!!errors[field.name as keyof FormErrors]}
+                  aria-describedby={errors[field.name as keyof FormErrors] ? `${field.name}-error` : undefined}
+                  disabled={isSubmitting}
+                  required={field.required}
+                />
+              ) : field.type === 'toggle' ? (
+                <div className="toggle-group" role="radiogroup" aria-labelledby={`${field.name}-label`}>
+                  {field.options?.map((opt) => (
+                    <label key={opt.value} className="toggle-option">
+                      <input
+                        type="radio"
+                        id={`${field.name}-${opt.value}`}
+                        name={field.name}
+                        value={opt.value}
+                        checked={formData[field.name] === opt.value}
+                        onChange={handleChange}
+                        disabled={isSubmitting}
+                        required={field.required}
+                      />
+                      <span>{opt.label}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : field.type === 'number' ? (
+                <input
+                  type="number"
+                  id={field.name}
+                  name={field.name}
+                  className="form-input"
+                  value={formData[field.name] as string}
+                  onChange={handleChange}
+                  placeholder={field.placeholder}
+                  min={field.min}
+                  max={field.max}
+                  aria-invalid={!!errors[field.name as keyof FormErrors]}
+                  aria-describedby={errors[field.name as keyof FormErrors] ? `${field.name}-error` : undefined}
+                  disabled={isSubmitting}
+                  required={field.required}
+                />
+              ) : (
+                <input
+                  type={field.type}
+                  id={field.name}
+                  name={field.name}
+                  className="form-input"
+                  value={formData[field.name] as string}
+                  onChange={handleChange}
+                  placeholder={field.placeholder}
+                  aria-invalid={!!errors[field.name as keyof FormErrors]}
+                  aria-describedby={errors[field.name as keyof FormErrors] ? `${field.name}-error` : undefined}
+                  disabled={isSubmitting}
+                  required={field.required}
+                />
+              )}
+              {errors[field.name as keyof FormErrors] && (
+                <span id={`${field.name}-error`} className="form-error">
+                  {errors[field.name as keyof FormErrors]}
+                </span>
+              )}
+            </div>
+          ))}
         </div>
 
         <button
@@ -329,7 +251,7 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
           <div className="form-success" role="status">
             <span className="status-badge">[ STATUS · RECEIVED ]</span>
             <h2>Got it.</h2>
-            <p>We read every single application ourselves. If it looks like a fit, we'll message you on WhatsApp.</p>
+            <p>We read every single application ourselves. If it looks like a fit, we'll reach out.</p>
           </div>
         )}
         {submitStatus === 'error' && (
@@ -341,5 +263,3 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
     </main>
   );
 }
-
-import Link from 'next/link';

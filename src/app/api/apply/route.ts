@@ -21,122 +21,106 @@ function getClientIp(request: NextRequest): string {
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
   const record = rateLimitStore.get(ip);
-  
+
   if (!record || now > record.resetTime) {
     rateLimitStore.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
     return false;
   }
-  
+
   if (record.count >= RATE_LIMIT_MAX_REQUESTS) {
     return true;
   }
-  
+
   record.count += 1;
   return false;
 }
 
-function validateApplication(data: Record<string, unknown>): { valid: boolean; errors: string[] } {
+function validateApplication(data: Record<string, unknown>): { valid: boolean; errors: Record<string, string> } {
+  const errors: Record<string, string> = {};
   const requiredFields = [
-    'name',
-    'email',
-    'age',
-    'gradeOrYear',
-    'whatsapp',
-    'linkedin',
-    'whyFounder',
-    'figuredOut',
-    'commitment',
+    'role', 'name', 'age', 'gradeOrYear', 'email',
+    'whatsapp', 'linkedin', 'whyFounder', 'figuredOut', 'commitment'
   ];
-  
-  const errors: string[] = [];
-  
+
   for (const field of requiredFields) {
     const value = data[field];
-    if (!value || (typeof value === 'string' && value.trim() === '')) {
-      errors.push(`${field} is required`);
+    if (!value || (typeof value === 'string' && !value.trim())) {
+      errors[field] = 'Required';
     }
   }
-  
-  // Validate email format and length
-  if (data.email && typeof data.email === 'string') {
-    const email = data.email.trim();
-    if (email.length > 200) {
-      errors.push('email must be 200 characters or less');
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      errors.push('email must be a valid email address');
-    }
+
+  // Email validation
+  const email = data.email as string;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = 'Invalid email format';
   }
-  
-  // Validate age is a number
-  if (data.age && isNaN(Number(data.age))) {
-    errors.push('age must be a number');
-  }
-  
-  // Validate whatsapp format (basic check)
-  if (data.whatsapp && typeof data.whatsapp === 'string') {
-    const cleaned = data.whatsapp.replace(/\D/g, '');
-    if (cleaned.length < 10) {
-      errors.push('whatsapp must be a valid phone number');
+
+  // Age validation
+  const age = data.age as string;
+  if (age) {
+    const ageNum = parseInt(age, 10);
+    if (isNaN(ageNum) || ageNum < 13 || ageNum > 100) {
+      errors.age = 'Invalid age';
     }
   }
-  
-  // Validate linkedin format
-  if (data.linkedin && typeof data.linkedin === 'string') {
-    if (!data.linkedin.includes('linkedin.com') && !data.linkedin.startsWith('http')) {
-      errors.push('linkedin must be a valid LinkedIn URL or username');
-    }
+
+  // LinkedIn URL validation
+  const linkedin = data.linkedin as string;
+  if (linkedin && !/^https?:\/\/(www\.)?linkedin\.com\//.test(linkedin)) {
+    errors.linkedin = 'Must be a valid LinkedIn URL';
   }
-  
-  return { valid: errors.length === 0, errors };
+
+  return { valid: Object.keys(errors).length === 0, errors };
 }
 
-function formatSlackMessage(data: Record<string, unknown>): string {
+function getISTTimestamp(): string {
   const now = new Date();
-  const istOffset = 5.5 * 60 * 60 * 1000; // IST is UTC+5:30
-  const istTime = new Date(now.getTime() + istOffset).toISOString().replace('T', ' ').substring(0, 19);
-  
-  const roleLabels: Record<string, string> = {
-    'founders-office': "Founder's Office Intern",
-    'gtm-fellowship': 'GTM Fellow',
-    'founding-engineer': 'Founding Engineer',
-  };
-  
-  const roleLabel = roleLabels[data.role as string] || data.role;
-  
-  return `*New Application Received*\n\n` +
-    `*Role:* ${roleLabel}\n` +
-    `*Name:* ${data.name}\n` +
-    `*Email:* ${data.email}\n` +
-    `*Age:* ${data.age}\n` +
-    `*Class/Year:* ${data.gradeOrYear}\n` +
-    `*WhatsApp:* ${data.whatsapp}\n` +
-    `*LinkedIn:* ${data.linkedin}\n` +
-    `*X/GitHub:* ${data.xHandle || '-'}\n` +
-    `*Commitment:* ${data.commitment}\n` +
-    `*Why/Pitch:* ${data.whyFounder}\n` +
-    `*Proof/Figured Out:* ${data.figuredOut}\n` +
-    `*Timestamp (IST):* ${istTime}`;
+  // Convert to IST (UTC+5:30)
+  const istOffset = 5.5 * 60 * 60 * 1000;
+  const istTime = new Date(now.getTime() + istOffset);
+  return istTime.toISOString().replace('T', ' ').slice(0, 19);
 }
 
 async function sendToSlack(data: Record<string, unknown>): Promise<void> {
   const webhookUrl = process.env.APPLY_WEBHOOK_URL;
   if (!webhookUrl) {
-    console.error('APPLY_WEBHOOK_URL not configured');
+    console.warn('APPLY_WEBHOOK_URL not configured, skipping Slack notification');
     return;
   }
-  
-  const slackMessage = formatSlackMessage(data);
-  
+
+  const role = data.role as string;
+  const name = data.name as string;
+  const age = data.age as string;
+  const gradeOrYear = data.gradeOrYear as string;
+  const email = data.email as string;
+  const whatsapp = data.whatsapp as string;
+  const linkedin = data.linkedin as string;
+  const xHandle = (data.xHandle as string) || '—';
+  const commitment = data.commitment as string;
+  const whyFounder = data.whyFounder as string;
+  const figuredOut = data.figuredOut as string;
+  const timestamp = getISTTimestamp();
+
+  const slackMessage = `*New Application Received*
+*Role:* ${role}
+*Name:* ${name}
+*Age:* ${age}
+*Class/Year:* ${gradeOrYear}
+*Email:* ${email}
+*WhatsApp:* ${whatsapp}
+*LinkedIn:* ${linkedin}
+*X/GitHub:* ${xHandle}
+*Commitment:* ${commitment}
+*Why/Pitch:* ${whyFounder}
+*Proof/Figured Out:* ${figuredOut}
+*Time (IST):* ${timestamp}`;
+
   const response = await fetch(webhookUrl, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text: slackMessage }),
   });
-  
+
   if (!response.ok) {
     const errorText = await response.text();
     throw new Error(`Slack webhook failed: ${response.status} ${errorText}`);
@@ -146,97 +130,63 @@ async function sendToSlack(data: Record<string, unknown>): Promise<void> {
 async function sendToNotion(data: Record<string, unknown>): Promise<void> {
   const notionToken = process.env.NOTION_TOKEN;
   const databaseId = process.env.NOTION_DATABASE_ID;
-  
+
   if (!notionToken || !databaseId) {
-    console.error('NOTION_TOKEN or NOTION_DATABASE_ID not configured');
+    console.warn('NOTION_TOKEN or NOTION_DATABASE_ID not configured, skipping Notion sync');
     return;
   }
-  
-  const linkedinUrl = typeof data.linkedin === 'string' && data.linkedin.startsWith('http')
-    ? data.linkedin
-    : `https://${data.linkedin}`;
-  
+
+  const role = data.role as string;
+  const name = data.name as string;
+  const age = data.age as string;
+  const gradeOrYear = data.gradeOrYear as string;
+  const email = data.email as string;
+  const whatsapp = data.whatsapp as string;
+  const linkedin = data.linkedin as string;
+  const xHandle = (data.xHandle as string) || '';
+  const commitment = data.commitment as string;
+  const whyFounder = data.whyFounder as string;
+  const figuredOut = data.figuredOut as string;
+
   const properties: Record<string, unknown> = {
     Name: {
-      title: [
-        {
-          text: {
-            content: String(data.name),
-          },
-        },
-      ],
+      title: [{ text: { content: name } }],
     },
     Role: {
-      select: {
-        name: String(data.role),
-      },
+      select: { name: role },
     },
     Status: {
-      select: {
-        name: 'New',
-      },
+      select: { name: 'New' },
     },
     Age: {
-      number: Number(data.age) || 0,
+      number: parseInt(age, 10),
     },
     'Class/Year': {
-      rich_text: [
-        {
-          text: {
-            content: String(data.gradeOrYear),
-          },
-        },
-      ],
+      rich_text: [{ text: { content: gradeOrYear } }],
     },
     WhatsApp: {
-      rich_text: [
-        {
-          text: {
-            content: String(data.whatsapp),
-          },
-        },
-      ],
+      rich_text: [{ text: { content: whatsapp } }],
     },
     LinkedIn: {
-      url: linkedinUrl,
+      rich_text: [{ text: { content: linkedin } }],
     },
     'X Handle': {
-      rich_text: [
-        {
-          text: {
-            content: String(data.xHandle || '-'),
-          },
-        },
-      ],
+      rich_text: [{ text: { content: xHandle } }],
     },
     Commitment: {
-      select: {
-        name: String(data.commitment),
-      },
+      rich_text: [{ text: { content: commitment } }],
     },
     'Why Founder': {
-      rich_text: [
-        {
-          text: {
-            content: String(data.whyFounder),
-          },
-        },
-      ],
+      rich_text: [{ text: { content: whyFounder } }],
     },
     'Figured Out Fast': {
-      rich_text: [
-        {
-          text: {
-            content: String(data.figuredOut),
-          },
-        },
-      ],
+      rich_text: [{ text: { content: figuredOut } }],
     },
     Email: {
-      email: String(data.email),
+      email: email,
     },
   };
-  
+
   const response = await fetch('https://api.notion.com/v1/pages', {
     method: 'POST',
     headers: {
@@ -249,7 +199,7 @@ async function sendToNotion(data: Record<string, unknown>): Promise<void> {
       properties,
     }),
   });
-  
+
   if (!response.ok) {
     const errorText = await response.text();
     throw new Error(`Notion API failed: ${response.status} ${errorText}`);
@@ -266,15 +216,15 @@ export async function POST(request: NextRequest) {
         { status: 429 }
       );
     }
-    
+
     // Parse JSON body
     const data = await request.json();
-    
+
     // Honeypot check - silently accept if website is filled
     if (data.website && typeof data.website === 'string' && data.website.trim() !== '') {
       return NextResponse.json({ ok: true });
     }
-    
+
     // Validate required fields
     const validation = validateApplication(data);
     if (!validation.valid) {
@@ -283,13 +233,13 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    
+
     // Run both integrations in parallel
     const results = await Promise.allSettled([
       sendToSlack(data),
       sendToNotion(data),
     ]);
-    
+
     // Log any errors
     results.forEach((result, index) => {
       if (result.status === 'rejected') {
@@ -297,7 +247,7 @@ export async function POST(request: NextRequest) {
         console.error(`${service} integration error:`, result.reason);
       }
     });
-    
+
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('Application submission error:', error);
