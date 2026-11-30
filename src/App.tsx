@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type PointerEvent } from 'react';
-import Image from 'next/image';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type PointerEvent } from 'react';
 
 type Point = {
   x: number;
@@ -17,12 +16,6 @@ type DiscoveryId =
   | 'tool'
   | 'consumer'
   | 'research';
-
-type ExperimentState = {
-  visible: boolean;
-  x: number;
-  y: number;
-};
 
 const clamp = (value: number, minimum: number, maximum: number) =>
   Math.min(Math.max(value, minimum), maximum);
@@ -70,9 +63,9 @@ export function Chk9Route() {
   );
 }
 
-function App() {
+function App({ initialRoute = '/' }: { initialRoute?: Route }) {
   const [viewport, setViewport] = useState(DEFAULT_VIEWPORT);
-  const [route, setRoute] = useState<Route>(() => (window.location.pathname === '/chk9' ? '/chk9' : '/'));
+  const [route, setRoute] = useState<Route>(initialRoute);
   const [visible, setVisible] = useState<Record<DiscoveryId, boolean>>({
     chk9: false,
     ai: false,
@@ -153,7 +146,6 @@ function App() {
   });
 
   const dragRef = useRef<Point | null>(null);
-  const lineRef = useRef<number | null>(null);
   const hiddenInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -198,7 +190,6 @@ function App() {
 
       if (event.key.length !== 1) return;
 
-      const nextBuffer = `${secretLock.codeBuffer}${event.key}`.replace(/\s+/g, '').toUpperCase();
       setSecretLock((current) => {
         const updated = `${current.codeBuffer}${event.key}`.replace(/\s+/g, '').toUpperCase();
         if (updated === 'THEOFF9') {
@@ -303,24 +294,6 @@ function App() {
     }, 1200);
     return () => window.clearTimeout(timer);
   }, [capitalState.stage]);
-
-  const protectedRegion = useMemo(
-    () => ({
-      x: viewport.width / 2 - 220,
-      y: viewport.height / 2 - 170,
-      width: 440,
-      height: 260,
-    }),
-    [viewport],
-  );
-
-  const safePosition = (x: number, y: number, width = 60, height = 60) => {
-    const centerX = viewport.width / 2;
-    const centerY = viewport.height / 2;
-    const withinX = Math.abs(x - centerX) < protectedRegion.width / 2 + width * 0.6;
-    const withinY = Math.abs(y - centerY) < protectedRegion.height / 2 + height * 0.8;
-    return withinX && withinY ? { x: clamp(x + 140, 80, viewport.width - 120), y: clamp(y + 220, 80, viewport.height - 120) } : { x, y };
-  };
 
   const chk9Style = {
     left: `${clamp(70, 40, viewport.width - 260)}px`,
@@ -610,6 +583,7 @@ function App() {
           <div
             className={`experiment physical ${physicalState.unfolded ? 'unfolded' : ''}`}
             style={{
+              ...physicalStyle,
               left: `${physicalState.x}px`,
               top: `${physicalState.y}px`,
             }}
