@@ -1,42 +1,51 @@
 import Link from 'next/link';
 
-const roles = [
-  {
-    href: '/apply/founders-office',
-    title: "Founder's Office Intern",
-    description: 'Work directly with the founding team on strategy, operations, and special projects.',
-  },
-  {
-    href: '/apply/gtm-fellowship',
-    title: 'GTM Fellow',
-    description: 'Own go-to-market experiments: growth, sales, partnerships, and community.',
-  },
-  {
-    href: '/apply/founding-engineer',
-    title: 'Founding Engineer',
-    description: 'Build core product from day one. Ship fast, own architecture, set the bar.',
-  },
-];
-
 export default function ApplyHubPage() {
   return (
     <main className="apply-hub">
       <header className="apply-header">
-        <h1 className="apply-title">careers</h1>
-        <p className="apply-subtitle">open roles at theoff9</p>
+        <span className="apply-tag">[ CAREERS · STEALTH · GLOBAL REMOTE ]</span>
+        <h1 className="apply-title">Work at THEOFF9</h1>
+        <p className="apply-subtitle">
+          We've already built 2 products in stealth. No resumes, no GPA checks, doesn't matter
+          if you're in school or college or where on Earth you live. If you move fast and figure
+          things out, pick a role below.
+        </p>
       </header>
       <ul className="apply-roles" role="list">
-        {roles.map((role) => (
-          <li key={role.href} className="apply-role">
-            <Link href={role.href} className="apply-role-link">
-              <div className="apply-role-content">
-                <h2 className="apply-role-title">{role.title}</h2>
-                <p className="apply-role-description">{role.description}</p>
-              </div>
-              <span className="apply-role-arrow" aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
+        <li className="apply-role">
+          <Link href="/apply/founders-office" className="apply-role-link">
+            <div className="apply-role-content">
+              <h2 className="apply-role-title">Founder's Office Intern</h2>
+              <p className="apply-role-description">
+                Work directly with the founding team on strategy, operations, and special projects.
+              </p>
+            </div>
+            <span className="apply-role-arrow" aria-hidden="true">→</span>
+          </Link>
+        </li>
+        <li className="apply-role">
+          <Link href="/apply/gtm-fellowship" className="apply-role-link">
+            <div className="apply-role-content">
+              <h2 className="apply-role-title">GTM Fellow</h2>
+              <p className="apply-role-description">
+                Drive go-to-market strategy, growth experiments, and user acquisition.
+              </p>
+            </div>
+            <span className="apply-role-arrow" aria-hidden="true">→</span>
+          </Link>
+        </li>
+        <li className="apply-role">
+          <Link href="/apply/founding-engineer" className="apply-role-link">
+            <div className="apply-role-content">
+              <h2 className="apply-role-title">Founding Engineer</h2>
+              <p className="apply-role-description">
+                Build core product from day one. Ship fast, own architecture, set the bar.
+              </p>
+            </div>
+            <span className="apply-role-arrow" aria-hidden="true">→</span>
+          </Link>
+        </li>
       </ul>
     </main>
   );

@@ -38,6 +38,7 @@ function isRateLimited(ip: string): boolean {
 function validateApplication(data: Record<string, unknown>): { valid: boolean; errors: string[] } {
   const requiredFields = [
     'name',
+    'email',
     'age',
     'gradeOrYear',
     'whatsapp',
@@ -53,6 +54,18 @@ function validateApplication(data: Record<string, unknown>): { valid: boolean; e
     const value = data[field];
     if (!value || (typeof value === 'string' && value.trim() === '')) {
       errors.push(`${field} is required`);
+    }
+  }
+  
+  // Validate email format and length
+  if (data.email && typeof data.email === 'string') {
+    const email = data.email.trim();
+    if (email.length > 200) {
+      errors.push('email must be 200 characters or less');
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      errors.push('email must be a valid email address');
     }
   }
   
@@ -95,6 +108,7 @@ function formatSlackMessage(data: Record<string, unknown>): string {
   return `*New Application Received*\n\n` +
     `*Role:* ${roleLabel}\n` +
     `*Name:* ${data.name}\n` +
+    `*Email:* ${data.email}\n` +
     `*Age:* ${data.age}\n` +
     `*Class/Year:* ${data.gradeOrYear}\n` +
     `*WhatsApp:* ${data.whatsapp}\n` +
@@ -217,6 +231,9 @@ async function sendToNotion(data: Record<string, unknown>): Promise<void> {
           },
         },
       ],
+    },
+    Email: {
+      email: String(data.email),
     },
   };
   

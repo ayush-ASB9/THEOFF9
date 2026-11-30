@@ -5,6 +5,7 @@ import { useState, type FormEvent } from 'react';
 export interface ApplyFormData {
   role: string;
   name: string;
+  email: string;
   age: string;
   gradeOrYear: string;
   whatsapp: string;
@@ -18,6 +19,7 @@ export interface ApplyFormData {
 
 export interface FormErrors {
   name?: string;
+  email?: string;
   age?: string;
   gradeOrYear?: string;
   whatsapp?: string;
@@ -43,6 +45,7 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
   const [formData, setFormData] = useState<ApplyFormData>({
     role,
     name: '',
+    email: '',
     age: '',
     gradeOrYear: '',
     whatsapp: '',
@@ -60,6 +63,7 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
     if (!formData.name.trim()) newErrors.name = 'Required';
+    if (!formData.email.trim()) newErrors.email = 'Required';
     if (!formData.age.trim()) newErrors.age = 'Required';
     if (!formData.gradeOrYear.trim()) newErrors.gradeOrYear = 'Required';
     if (!formData.whatsapp.trim()) newErrors.whatsapp = 'Required';
@@ -96,6 +100,7 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
         setFormData({
           role,
           name: '',
+          email: '',
           age: '',
           gradeOrYear: '',
           whatsapp: '',
@@ -153,6 +158,23 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
               disabled={isSubmitting}
             />
             {errors.name && <span id="name-error" className="form-error">{errors.name}</span>}
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="email" className="form-label">email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              className="form-input"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="you@example.com"
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? 'email-error' : undefined}
+              disabled={isSubmitting}
+            />
+            {errors.email && <span id="email-error" className="form-error">{errors.email}</span>}
           </div>
 
           <div className="form-field">
@@ -304,9 +326,11 @@ export function RoleForm({ role, roleTitle, roleDescription }: RoleFormProps) {
         </button>
 
         {submitStatus === 'success' && (
-          <p className="form-success" role="status">
-            application submitted. we'll review and get back to you.
-          </p>
+          <div className="form-success" role="status">
+            <span className="status-badge">[ STATUS · RECEIVED ]</span>
+            <h2>Got it.</h2>
+            <p>We read every single application ourselves. If it looks like a fit, we'll message you on WhatsApp.</p>
+          </div>
         )}
         {submitStatus === 'error' && (
           <p className="form-error" role="alert">

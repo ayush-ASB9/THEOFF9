@@ -52,10 +52,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 }
 
 
-// Validate ../../src/app/apply/founders-office/page.tsx
+// Validate ../../app/apply/founders-office/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/apply/founders-office">> = Specific
-  const handler = {} as typeof import("../../src/app/apply/founders-office/page.js")
+  const handler = {} as typeof import("../../app/apply/founders-office/page.js")
   type __Check = __IsExpected<typeof handler>
   
   type __ParamMatchingValue =
@@ -69,10 +69,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../src/app/apply/founding-engineer/page.tsx
+// Validate ../../app/apply/founding-engineer/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/apply/founding-engineer">> = Specific
-  const handler = {} as typeof import("../../src/app/apply/founding-engineer/page.js")
+  const handler = {} as typeof import("../../app/apply/founding-engineer/page.js")
   type __Check = __IsExpected<typeof handler>
   
   type __ParamMatchingValue =
@@ -86,10 +86,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../src/app/apply/gtm-fellowship/page.tsx
+// Validate ../../app/apply/gtm-fellowship/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/apply/gtm-fellowship">> = Specific
-  const handler = {} as typeof import("../../src/app/apply/gtm-fellowship/page.js")
+  const handler = {} as typeof import("../../app/apply/gtm-fellowship/page.js")
   type __Check = __IsExpected<typeof handler>
   
   type __ParamMatchingValue =
@@ -103,10 +103,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../src/app/apply/page.tsx
+// Validate ../../app/apply/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/apply">> = Specific
-  const handler = {} as typeof import("../../src/app/apply/page.js")
+  const handler = {} as typeof import("../../app/apply/page.js")
   type __Check = __IsExpected<typeof handler>
   
   type __ParamMatchingValue =
@@ -120,10 +120,27 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../src/app/page.tsx
+// Validate ../../app/chk9/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/chk9">> = Specific
+  const handler = {} as typeof import("../../app/chk9/page.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  type __ParamMatchingValue =
+    typeof handler extends { unstable_paramMatching: infer Matcher } ? Matcher :
+    typeof handler extends { unstable_generateParamMatching: (...args: any[]) => infer Matcher } ? Awaited<Matcher> : {}
+  type __InvalidParamMatchingKeys = Exclude<keyof __ParamMatchingValue, keyof ParamMap["/chk9"]>
+  type __AssertNoInvalidParamMatchingKeys<Invalid extends never> = Invalid
+  const __paramMatchingKeyCheck: __AssertNoInvalidParamMatchingKeys<__InvalidParamMatchingKeys> | undefined = undefined
+  void __paramMatchingKeyCheck
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/">> = Specific
-  const handler = {} as typeof import("../../src/app/page.js")
+  const handler = {} as typeof import("../../app/page.js")
   type __Check = __IsExpected<typeof handler>
   
   type __ParamMatchingValue =
@@ -137,10 +154,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../src/app/api/apply/route.ts
+// Validate ../../app/api/apply/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/apply">> = Specific
-  const handler = {} as typeof import("../../src/app/api/apply/route.js")
+  const handler = {} as typeof import("../../app/api/apply/route.js")
   type __Check = __IsExpected<typeof handler>
   
   // @ts-ignore
@@ -151,10 +168,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 
 
 
-// Validate ../../src/app/layout.tsx
+// Validate ../../app/layout.tsx
 {
   type __IsExpected<Specific extends LayoutConfig<"/">> = Specific
-  const handler = {} as typeof import("../../src/app/layout.js")
+  const handler = {} as typeof import("../../app/layout.js")
   type __Check = __IsExpected<typeof handler>
   
   type __ParamMatchingValue =
