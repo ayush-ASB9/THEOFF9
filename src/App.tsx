@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type PointerEvent } from 'react';
-import wordmark from '../PUBLIC/image.png';
+import Image from 'next/image';
 
 type Point = {
   x: number;
@@ -40,7 +42,7 @@ const DEFAULT_VIEWPORT = { width: 1440, height: 900 };
 
 type Route = '/' | '/chk9';
 
-function Chk9Route() {
+export function Chk9Route() {
   const [phase, setPhase] = useState<'black' | 'project' | 'chk9' | 'description'>('black');
 
   useEffect(() => {
@@ -549,7 +551,7 @@ function App() {
   return (
     <main className="site-shell">
       <div className="poster" aria-label="THEOFF9 brand poster">
-        <img className="wordmark" src={wordmark} alt="THEOFF9" />
+        <img className="wordmark" src="/image.png" alt="THEOFF9" width={200} height={60} />
         <p className="tagline">smthing is being built.</p>
       </div>
 
@@ -610,7 +612,6 @@ function App() {
             style={{
               left: `${physicalState.x}px`,
               top: `${physicalState.y}px`,
-              ...physicalStyle,
             }}
             onPointerDown={handlePhysicalPointerDown}
             onPointerMove={handlePhysicalPointerMove}

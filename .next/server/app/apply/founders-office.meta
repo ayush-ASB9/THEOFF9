@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/apply/layout,_N_T_/apply/founders-office/layout,_N_T_/apply/founders-office/page,_N_T_/apply/founders-office"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/apply/founders-office/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/952db66a1d77e54cc0706830f285f157362c0ad5ca326fee73f34bc63bef7478/$/apply/founders-office",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/apply/founders-office/page"
+    },
+    "isFallback": false
+  }
+}
