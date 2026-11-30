@@ -30,7 +30,6 @@ body,
 body {
   background: var(--off9-purple);
   color: var(--off9-black);
-  overflow: hidden;
 }
 
 button,
