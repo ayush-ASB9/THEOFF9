@@ -3,11 +3,11 @@ import '../src/index.css'
 import './apply.css'
 
 export const metadata: Metadata = {
-  title: "THEOFF9 — Founder's Office Intern",
-  description: 'Apply for a 3-month Founders Office internship at THEOFF9.',
+  title: 'THEOFF9 Careers',
+  description: 'Explore open remote roles at THEOFF9, building products in stealth.',
   openGraph: {
-    title: "THEOFF9 — Founder's Office Intern",
-    description: 'A 3-month mini-founder internship spanning hiring, GTM, content, and launch ops.',
+    title: 'THEOFF9 Careers',
+    description: 'Explore open remote roles at THEOFF9, building products in stealth.',
   },
 }
 

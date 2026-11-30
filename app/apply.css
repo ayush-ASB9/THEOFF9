@@ -286,3 +286,99 @@
     transition-duration: .01ms !important;
   }
 }
+
+.careers-header {
+  margin-top: 52px;
+}
+
+.careers-header h1 {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+
+.careers-roles {
+  display: grid;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.careers-role {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #222;
+  padding: 18px 17px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+.careers-role:hover,
+.careers-role:focus-visible {
+  border-color: #fff;
+  outline: none;
+}
+
+.careers-role-meta {
+  color: #666;
+  font: 400 9px/1.6 "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .085em;
+}
+
+.careers-role-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.careers-role-title > span {
+  color: #888;
+  transition: color 160ms ease;
+}
+
+.careers-role:hover .careers-role-title > span,
+.careers-role:focus-visible .careers-role-title > span {
+  color: #fff;
+}
+
+.careers-role-summary {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.careers-footer {
+  margin-top: 30px;
+  color: #555;
+  font: 400 10px/1.6 "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .025em;
+}
+
+.careers-footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.careers-footer a:hover,
+.careers-footer a:focus-visible {
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .careers-header {
+    margin-top: 42px;
+  }
+
+  .careers-header h1 {
+    font-size: 27px;
+  }
+
+  .careers-role {
+    padding: 16px 14px;
+  }
+}
