@@ -333,7 +333,7 @@ export default function FoundersOfficePage() {
             <div className="form-field full-width">
               <label className="form-label">10 / CAN YOU COMMIT 1–2 HOURS DAILY FOR THE NEXT 3 MONTHS?</label>
               <div className="commitment-toggle" role="radiogroup" aria-labelledby="commitment-label">
-                <label className="commitment-option">
+                <label className={`commitment-option ${formData.commitment === 'yes' ? 'selected' : ''}`}>
                   <input
                     type="radio"
                     name="commitment"
@@ -345,7 +345,7 @@ export default function FoundersOfficePage() {
                   />
                   <span className="commitment-option-text">[ YES, 100% ]</span>
                 </label>
-                <label className="commitment-option">
+                <label className={`commitment-option ${formData.commitment === 'no' ? 'selected' : ''}`}>
                   <input
                     type="radio"
                     name="commitment"
@@ -366,7 +366,7 @@ export default function FoundersOfficePage() {
             className="form-submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'submitting…' : 'submit application'}
+            {isSubmitting ? 'SUBMITTING…' : 'SUBMIT APPLICATION →'}
           </button>
 
           {submitStatus === 'success' && (

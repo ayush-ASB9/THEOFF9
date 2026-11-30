@@ -105,7 +105,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "c:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9",
+    "outputFileTracingRoot": "C:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -338,12 +338,12 @@ self.__SERVER_FILES_MANIFEST={
       "resolveAlias": {
         "@/*": "./src/*"
       },
-      "root": "c:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9"
+      "root": "C:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9"
     },
-    "repoRoot": "c:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9",
+    "repoRoot": "C:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9",
     "distDirRoot": ".next"
   },
-  "appDir": "c:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9",
+  "appDir": "C:\\Users\\Dazai\\OneDrive\\python asb9\\chapter 1\\XorvAi\\THEOFF9",
   "relativeAppDir": "",
   "files": [
     ".next\\package.json",

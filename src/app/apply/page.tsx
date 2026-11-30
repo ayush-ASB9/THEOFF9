@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from './apply.module.css';
 
@@ -6,6 +7,13 @@ export default function ApplyPage() {
     <main className={styles.page}>
       <header className="apply-page-header">
         <Link href="/" className="apply-back-link" aria-label="Back to home">
+          <Image
+            className="apply-mark"
+            src="/theoff9-mark.png"
+            alt=""
+            width={24}
+            height={24}
+          />
           ← THEOFF9
         </Link>
         <span className="apply-tag">[ THEOFF9 · STEALTH · GLOBAL REMOTE ]</span>

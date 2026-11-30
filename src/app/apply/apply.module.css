@@ -18,7 +18,10 @@
 }
 
 .page :global(.apply-back-link) {
-  display: block;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 16px;
   color: #ffffff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -27,7 +30,16 @@
 }
 
 .page :global(.apply-back-link:hover) {
-  text-decoration: underline;
+  color: #a799ff;
+  text-decoration: none;
+}
+
+.page :global(.apply-mark) {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  object-fit: cover;
 }
 
 .page :global(.apply-tag),
@@ -36,7 +48,7 @@
 .page :global(.status-badge) {
   display: block;
   margin-bottom: 16px;
-  color: #888888;
+  color: #a799ff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -83,7 +95,7 @@
 }
 
 .page :global(.apply-role-card:hover) {
-  border-color: #ffffff;
+  border-color: #a799ff;
 }
 
 .page :global(.apply-role-card:focus-visible) {
@@ -122,6 +134,7 @@
 
 .page :global(.apply-page-section-title) {
   margin: 0 0 12px;
+  color: #a799ff;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -211,7 +224,7 @@
 .page :global(.form-input:focus),
 .page :global(.form-textarea:focus),
 .page :global(.form-select:focus) {
-  border-color: #ffffff;
+  border-color: #a799ff;
 }
 
 .page :global(.form-input::placeholder),
@@ -250,6 +263,16 @@
   cursor: pointer;
 }
 
+.page :global(.commitment-option.selected) {
+  border-color: #a799ff;
+  background: rgba(167, 153, 255, 0.1);
+  color: #a799ff;
+}
+
+.page :global(.commitment-option.selected input) {
+  accent-color: #a799ff;
+}
+
 .page :global(.commitment-option-text) {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
@@ -260,7 +283,7 @@
   width: 100%;
   border: 0;
   padding: 14px;
-  background: #ffffff;
+  background: #a799ff;
   color: #000000;
   font: inherit;
   font-weight: 600;
@@ -269,7 +292,7 @@
 }
 
 .page :global(.form-submit:hover:not(:disabled)) {
-  background: #cccccc;
+  opacity: 0.9;
 }
 
 .page :global(.form-submit:disabled) {

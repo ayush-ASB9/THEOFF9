@@ -11,6 +11,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'theoff9',
   description: 'theoff9 careers hub',
+  icons: {
+    icon: '/theoff9-mark.png',
+  },
 };
 
 export default function RootLayout({

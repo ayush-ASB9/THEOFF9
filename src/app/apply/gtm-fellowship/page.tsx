@@ -333,7 +333,7 @@ export default function GTMFellowshipPage() {
             <div className="form-field full-width">
               <label className="form-label">10 / CAN YOU COMMIT 1 HOUR DAILY FOR THE NEXT 4 WEEKS?</label>
               <div className="commitment-toggle" role="radiogroup" aria-labelledby="commitment-label">
-                <label className="commitment-option">
+                <label className={`commitment-option ${formData.commitment === 'yes' ? 'selected' : ''}`}>
                   <input
                     type="radio"
                     name="commitment"
@@ -345,7 +345,7 @@ export default function GTMFellowshipPage() {
                   />
                   <span className="commitment-option-text">[ YES, 100% ]</span>
                 </label>
-                <label className="commitment-option">
+                <label className={`commitment-option ${formData.commitment === 'no' ? 'selected' : ''}`}>
                   <input
                     type="radio"
                     name="commitment"
@@ -366,7 +366,7 @@ export default function GTMFellowshipPage() {
             className="form-submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'submitting…' : 'submit application'}
+            {isSubmitting ? 'SUBMITTING…' : 'SUBMIT APPLICATION →'}
           </button>
 
           {submitStatus === 'success' && (
