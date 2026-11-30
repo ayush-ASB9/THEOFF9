@@ -75,30 +75,6 @@
       "namedRegex": "^/api/apply(?:/)?$"
     },
     {
-      "page": "/apply",
-      "regex": "^/apply(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/apply(?:/)?$"
-    },
-    {
-      "page": "/apply/founders-office",
-      "regex": "^/apply/founders\\-office(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/apply/founders\\-office(?:/)?$"
-    },
-    {
-      "page": "/apply/founding-engineer",
-      "regex": "^/apply/founding\\-engineer(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/apply/founding\\-engineer(?:/)?$"
-    },
-    {
-      "page": "/apply/gtm-fellowship",
-      "regex": "^/apply/gtm\\-fellowship(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/apply/gtm\\-fellowship(?:/)?$"
-    },
-    {
       "page": "/chk9",
       "regex": "^/chk9(?:/)?$",
       "routeKeys": {},

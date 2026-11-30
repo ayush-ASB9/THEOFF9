@@ -2,10 +2,6 @@
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
   "/api/apply/route": "/api/apply",
-  "/apply/founders-office/page": "/apply/founders-office",
-  "/apply/founding-engineer/page": "/apply/founding-engineer",
-  "/apply/gtm-fellowship/page": "/apply/gtm-fellowship",
-  "/apply/page": "/apply",
   "/chk9/page": "/chk9",
   "/page": "/"
 }
