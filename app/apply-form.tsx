@@ -125,7 +125,7 @@ export default function ApplyForm() {
               </div>
             </fieldset>
 
-            <div className="honeypot" aria-hidden="true">
+            <div className="honeypot" style={{ display: 'none' }} aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
