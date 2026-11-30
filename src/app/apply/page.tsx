@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import styles from './apply.module.css';
 
 export default function ApplyPage() {
   return (
-    <main className="apply-page">
+    <main className={styles.page}>
       <header className="apply-page-header">
         <Link href="/" className="apply-back-link" aria-label="Back to home">
           ← THEOFF9

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import styles from '../apply.module.css';
 
 interface FoundersOfficeFormData {
   role: string;
@@ -116,7 +117,7 @@ export default function FoundersOfficePage() {
   };
 
   return (
-    <main className="apply-page">
+    <main className={styles.page}>
       <header className="apply-page-header">
         <Link href="/apply" className="apply-back-link" aria-label="Back to all roles">
           ← ALL ROLES

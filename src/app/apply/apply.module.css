@@ -1,0 +1,309 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 620px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 64px 24px;
+  background: #000000;
+  color: #ffffff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page :global(.apply-page-header) {
+  display: block;
+  margin-bottom: 32px;
+}
+
+.page :global(.apply-back-link) {
+  display: block;
+  margin-bottom: 16px;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.page :global(.apply-back-link:hover) {
+  text-decoration: underline;
+}
+
+.page :global(.apply-tag),
+.page :global(.apply-role-tag),
+.page :global(.apply-form-tag),
+.page :global(.status-badge) {
+  display: block;
+  margin-bottom: 16px;
+  color: #888888;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.page :global(.apply-page-title),
+.page :global(.apply-form-title) {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.page :global(.apply-page-hook),
+.page :global(.apply-page-section-body),
+.page :global(.apply-role-description),
+.page :global(.apply-grid-text),
+.page :global(.apply-footer),
+.page :global(.form-hint) {
+  color: #999999;
+}
+
+.page :global(.apply-page-hook) {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.page :global(.apply-roles-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.page :global(.apply-role-card) {
+  display: block;
+  margin-bottom: 16px;
+  border: 1px solid #222222;
+  padding: 20px;
+  background: #060606;
+  color: #ffffff;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.page :global(.apply-role-card:hover) {
+  border-color: #ffffff;
+}
+
+.page :global(.apply-role-card:focus-visible) {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.page :global(.apply-role-tag) {
+  margin-bottom: 12px;
+}
+
+.page :global(.apply-role-title) {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.page :global(.apply-role-description) {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.page :global(.apply-footer) {
+  margin-top: 24px;
+  font-size: 0.85rem;
+}
+
+.page :global(.apply-footer p) {
+  margin: 0;
+}
+
+.page :global(.apply-page-section) {
+  margin-top: 32px;
+}
+
+.page :global(.apply-page-section-title) {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.page :global(.apply-page-section-body) {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.page :global(.apply-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.page :global(.apply-grid-item) {
+  border: 1px solid #222222;
+  padding: 16px;
+  background: #060606;
+}
+
+.page :global(.apply-grid-number),
+.page :global(.apply-grid-label) {
+  display: inline-block;
+  margin-right: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+.page :global(.apply-grid-number) {
+  color: #888888;
+}
+
+.page :global(.apply-grid-label) {
+  text-transform: uppercase;
+}
+
+.page :global(.apply-grid-text) {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+.page :global(.apply-form) {
+  margin-top: 32px;
+}
+
+.page :global(.form-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page :global(.form-field) {
+  display: block;
+  min-width: 0;
+}
+
+.page :global(.form-label) {
+  display: block;
+  color: #aaaaaa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.page :global(.required-mark),
+.page :global(.form-error) {
+  color: #ff6b6b;
+}
+
+.page :global(.form-input),
+.page :global(.form-textarea),
+.page :global(.form-select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #222222;
+  padding: 12px 14px;
+  background: #070707;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+
+.page :global(.form-input:focus),
+.page :global(.form-textarea:focus),
+.page :global(.form-select:focus) {
+  border-color: #ffffff;
+}
+
+.page :global(.form-input::placeholder),
+.page :global(.form-textarea::placeholder) {
+  color: #777777;
+}
+
+.page :global(.form-textarea) {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.page :global(.form-error),
+.page :global(.form-hint) {
+  display: block;
+  margin: -12px 0 16px;
+  font-size: 0.8rem;
+}
+
+.page :global(.commitment-toggle),
+.page :global(.toggle-group) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+.page :global(.commitment-option),
+.page :global(.toggle-option) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #222222;
+  padding: 12px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.page :global(.commitment-option-text) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+.page :global(.form-submit) {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 14px;
+  background: #ffffff;
+  color: #000000;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.page :global(.form-submit:hover:not(:disabled)) {
+  background: #cccccc;
+}
+
+.page :global(.form-submit:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.page :global(.form-success) {
+  margin-top: 24px;
+  border: 1px solid #222222;
+  padding: 24px;
+}
+
+.page :global(.form-success h2) {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.page :global(.form-success p) {
+  margin: 0;
+  color: #999999;
+}
+
+.page :global(.honeypot) {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 600px) {
+  .page :global(.apply-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

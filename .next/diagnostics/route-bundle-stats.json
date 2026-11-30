@@ -1,10 +1,10 @@
 [
   {
     "route": "/apply/founders-office",
-    "firstLoadUncompressedJsBytes": 475737,
+    "firstLoadUncompressedJsBytes": 475789,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\3qfy96eoyh-ek.js",
-      ".next\\static\\chunks\\3hwhnenxc6wjp.js",
+      ".next\\static\\chunks\\2jd3dg7m40xg0.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\1wnov70f88xjy.js",
       ".next\\static\\chunks\\39_j1bdzreq0m.js",
@@ -14,10 +14,10 @@
   },
   {
     "route": "/apply/founding-engineer",
-    "firstLoadUncompressedJsBytes": 475730,
+    "firstLoadUncompressedJsBytes": 475782,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\3qfy96eoyh-ek.js",
-      ".next\\static\\chunks\\23667wt38jrqm.js",
+      ".next\\static\\chunks\\2u9lm5d4npi9q.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\1wnov70f88xjy.js",
       ".next\\static\\chunks\\39_j1bdzreq0m.js",
@@ -27,10 +27,23 @@
   },
   {
     "route": "/apply/gtm-fellowship",
-    "firstLoadUncompressedJsBytes": 475528,
+    "firstLoadUncompressedJsBytes": 475580,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\3qfy96eoyh-ek.js",
-      ".next\\static\\chunks\\36x3uh96027mc.js",
+      ".next\\static\\chunks\\2uhv160mflmiw.js",
+      ".next\\static\\chunks\\310vm2bl3xxpt.js",
+      ".next\\static\\chunks\\1wnov70f88xjy.js",
+      ".next\\static\\chunks\\39_j1bdzreq0m.js",
+      ".next\\static\\chunks\\0c1ad7rcpjghx.js",
+      ".next\\static\\chunks\\turbopack-2u1d16houkiyo.js"
+    ]
+  },
+  {
+    "route": "/",
+    "firstLoadUncompressedJsBytes": 465046,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\3qfy96eoyh-ek.js",
+      ".next\\static\\chunks\\3zt_16xndew4w.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\1wnov70f88xjy.js",
       ".next\\static\\chunks\\39_j1bdzreq0m.js",
@@ -44,19 +57,6 @@
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\3qfy96eoyh-ek.js",
       ".next\\static\\chunks\\3zt_16xndew4w.js",
-      ".next\\static\\chunks\\310vm2bl3xxpt.js",
-      ".next\\static\\chunks\\1wnov70f88xjy.js",
-      ".next\\static\\chunks\\39_j1bdzreq0m.js",
-      ".next\\static\\chunks\\0c1ad7rcpjghx.js",
-      ".next\\static\\chunks\\turbopack-2u1d16houkiyo.js"
-    ]
-  },
-  {
-    "route": "/",
-    "firstLoadUncompressedJsBytes": 458123,
-    "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\3qfy96eoyh-ek.js",
-      ".next\\static\\chunks\\1j5pdwpdoa382.js",
       ".next\\static\\chunks\\310vm2bl3xxpt.js",
       ".next\\static\\chunks\\1wnov70f88xjy.js",
       ".next\\static\\chunks\\39_j1bdzreq0m.js",
