@@ -51,6 +51,7 @@ export default function GTMFellowshipPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -64,13 +65,13 @@ export default function GTMFellowshipPage() {
     const newErrors: FormErrors = {};
     if (!formData.name.trim()) newErrors.name = 'required';
     if (!formData.age.trim()) newErrors.age = 'required';
-    else if (isNaN(Number(formData.age)) || Number(formData.age) < 1) newErrors.age = 'enter a valid age';
+    else if (isNaN(Number(formData.age)) || Number(formData.age) < 13) newErrors.age = 'must be 13 or older';
     if (!formData.gradeOrYear.trim()) newErrors.gradeOrYear = 'required';
     if (!formData.email.trim()) newErrors.email = 'required';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'enter a valid email';
     if (!formData.whatsapp.trim()) newErrors.whatsapp = 'required';
     if (!formData.linkedin.trim()) newErrors.linkedin = 'required';
-    else if (!/^https?:\/\//.test(formData.linkedin)) newErrors.linkedin = 'enter a valid url';
+    else if (!/linkedin\.com\//i.test(formData.linkedin)) newErrors.linkedin = 'enter your linkedin profile url';
     if (!formData.whyFounder.trim()) newErrors.whyFounder = 'required';
     if (!formData.figuredOut.trim()) newErrors.figuredOut = 'required';
     if (!formData.commitment.trim()) newErrors.commitment = 'required';
@@ -83,14 +84,19 @@ export default function GTMFellowshipPage() {
     if (!validateForm()) return;
     setIsSubmitting(true);
     setSubmitStatus('submitting');
+    setErrorMessage('');
     try {
       const response = await fetch('/api/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      const data = await response.json();
-      if (data.ok) {
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        details?: Partial<Record<keyof FormErrors, string>>;
+      } | null;
+      if (result?.ok) {
         setSubmitStatus('success');
         setFormData({
           role: 'GTM Fellow',
@@ -107,9 +113,14 @@ export default function GTMFellowshipPage() {
           website: '',
         });
       } else {
+        if (result?.details) {
+          setErrors(prev => ({ ...prev, ...result.details }));
+        }
+        setErrorMessage(result?.error ?? 'something went wrong. please try again.');
         setSubmitStatus('error');
       }
     } catch {
+      setErrorMessage('something went wrong. please try again.');
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -377,8 +388,8 @@ export default function GTMFellowshipPage() {
             </div>
           )}
           {submitStatus === 'error' && (
-            <p className="form-error" role="alert">
-              something went wrong. please try again.
+            <p className="form-error form-error-summary" role="alert">
+              {errorMessage || 'something went wrong. please try again.'}
             </p>
           )}
         </form>

@@ -244,6 +244,12 @@
   font-size: 0.8rem;
 }
 
+/* Message shown under the submit button, not attached to a field. */
+.page :global(.form-error-summary) {
+  margin: 16px 0 0;
+  line-height: 1.5;
+}
+
 .page :global(.commitment-toggle),
 .page :global(.toggle-group) {
   display: flex;
